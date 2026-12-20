@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Real exports and their outputs: never commit these
+metadata_export/
+metadata_export.zip
+users_map.csv
+CONTENTS.txt
+*.log
