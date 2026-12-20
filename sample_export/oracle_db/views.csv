@@ -1,0 +1,4 @@
+"OWNER","VIEW_NAME","TEXT"
+"FINDW","OPEN_AP_INVOICES","SELECT invoice_id, invoice_num, vendor_id, invoice_amount, invoice_date
+  FROM findw.ap_invoices
+ WHERE payment_status_flag IN ('N', 'P') AND cancelled_date IS NULL"

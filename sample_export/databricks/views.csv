@@ -1,0 +1,2 @@
+"table_catalog","table_schema","table_name","view_definition"
+"fin_prod","gold","open_ap_invoices","SELECT invoice_id, invoice_number, supplier_id, invoice_amount FROM fin_prod.silver.ap_invoice WHERE payment_status = 'UNPAID' AND cancelled_date IS NULL"

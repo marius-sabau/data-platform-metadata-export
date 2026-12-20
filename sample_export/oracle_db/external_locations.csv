@@ -1,0 +1,5 @@
+"OWNER","TABLE_NAME","LOCATION","DIRECTORY_NAME"
+"FINDW","EXT_GL_BALANCE","file_fscmtopmodelam_finextractam_glbiccextractam_balanceextractpvo-batch*.csv","BICC_FILES"
+"FINDW","EXT_AP_INVOICE","file_fscmtopmodelam_finextractam_apbiccextractam_invoiceheaderextractpvo-batch*.csv","BICC_FILES"
+"FINDW","EXT_AR_TRX","file_fscmtopmodelam_finextractam_arbiccextractam_transactionheaderextractpvo-batch*.csv","BICC_FILES"
+"FINDW","EXT_SUPPLIER","file_fscmtopmodelam_prcextractam_pozbiccextractam_supplierextractpvo-batch*.csv","BICC_FILES"

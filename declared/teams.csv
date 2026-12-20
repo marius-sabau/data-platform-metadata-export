@@ -1,0 +1,5 @@
+principal,team
+# One row per user, service principal, database schema or job owner, and the team it belongs to.
+# Used to say which team actually writes each table. Optional.
+# svc-fin-ingest,Finance Data Engineering
+# FINDW,Finance BI (Oracle)

@@ -1,0 +1,8 @@
+"table_catalog","table_schema","table_name","constraint_name","constraint_type","column_name","ordinal_position","r_table_catalog","r_table_schema","r_table_name","r_column_name"
+"fin_prod","silver","gl_balance","gl_balance_pk","PRIMARY KEY","ledger_id","1","","","",""
+"fin_prod","silver","gl_balance","gl_balance_pk","PRIMARY KEY","period_name","2","","","",""
+"fin_prod","silver","gl_balance","gl_balance_pk","PRIMARY KEY","code_combination_id","3","","","",""
+"fin_prod","silver","gl_balance","gl_balance_pk","PRIMARY KEY","currency_code","4","","","",""
+"fin_prod","silver","gl_balance","gl_balance_pk","PRIMARY KEY","actual_flag","5","","","",""
+"fin_prod","silver","ap_invoice","ap_invoice_pk","PRIMARY KEY","invoice_id","1","","","",""
+"fin_prod","silver","supplier","supplier_pk","PRIMARY KEY","supplier_id","1","","","",""

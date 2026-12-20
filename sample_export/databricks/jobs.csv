@@ -1,0 +1,8 @@
+"workspace_id","job_id","name","creator_user_name","run_as_user_name","paused","trigger_type","change_time"
+"2741995","101","fusion_bronze_ingest","asmith@example.com","svc-fin-ingest","false","CRON","2026-05-02 11:00:00"
+"2741995","102","silver_ap_build","asmith@example.com","svc-fin-ingest","false","CRON","2026-05-02 11:00:00"
+"2741995","103","silver_supplier_build","asmith@example.com","svc-fin-ingest","false","CRON","2026-05-02 11:00:00"
+"2741995","104","silver_gl_build","asmith@example.com","svc-fin-ingest","false","CRON","2026-05-02 11:00:00"
+"2741995","105","silver_ar_build","asmith@example.com","svc-fin-ingest","false","CRON","2026-05-02 11:00:00"
+"2741995","106","oracle_findw_replication","asmith@example.com","svc-fin-platform","true","CRON","2026-05-02 11:00:00"
+"2741995","107","gold_ap_aging","asmith@example.com","svc-fpa","false","CRON","2026-05-02 11:00:00"

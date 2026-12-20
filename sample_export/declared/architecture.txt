@@ -1,0 +1,14 @@
+# Copied from the finance data architecture wiki (fictional example)
+FLOW fusion.balanceextractpvo -> fin_prod.bronze.fusion_gl_balance VIA fusion_bronze_ingest
+FLOW fusion.invoiceheaderextractpvo -> fin_prod.bronze.fusion_ap_invoice_header VIA fusion_bronze_ingest
+FLOW fusion.journallineextractpvo -> fin_prod.bronze.fusion_gl_journal_line VIA fusion_bronze_ingest
+FLOW fin_prod.bronze.fusion_gl_balance -> fin_prod.silver.gl_balance VIA silver_gl_build
+FLOW fin_prod.bronze.fusion_ap_invoice_header -> fin_prod.silver.ap_invoice VIA silver_ap_build
+FLOW fin_prod.bronze.fusion_ar_transaction_header -> fin_prod.silver.ar_transaction VIA silver_ar_build
+FLOW fin_prod.bronze.fusion_supplier -> fin_prod.silver.supplier VIA silver_supplier_build
+FLOW fin_prod.silver.ap_invoice -> fin_prod.gold.ap_aging VIA gold_ap_aging
+FLOW fin_prod.silver.supplier -> fin_prod.gold.ap_aging VIA gold_ap_aging
+FLOW findw.gl_balances -> fin_prod.legacy.findw_gl_balances VIA oracle_findw_replication
+OWNER fin_prod.silver.supplier = Finance Data Engineering
+OWNER findw.gl_balances = Finance BI
+DEFINE open_ap_invoices AS payment_status_flag IN ('N','P') AND cancelled_date IS NULL

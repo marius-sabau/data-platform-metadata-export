@@ -1,0 +1,46 @@
+{
+  "source": "databricks",
+  "catalogs": [
+    "fin_prod"
+  ],
+  "lookback_days": 365,
+  "exported_at": "2026-12-17T06:12:00+00:00",
+  "queries": {
+    "tables": {
+      "rows": 11,
+      "seconds": 4.1
+    },
+    "columns": {
+      "rows": 84,
+      "seconds": 5.3
+    },
+    "constraints": {
+      "rows": 8,
+      "seconds": 6.0
+    },
+    "views": {
+      "rows": 1,
+      "seconds": 3.2
+    },
+    "lineage": {
+      "rows": 13,
+      "seconds": 48.7
+    },
+    "jobs": {
+      "rows": 7,
+      "seconds": 31.0
+    },
+    "job_runs": {
+      "rows": 1245,
+      "seconds": 37.5
+    },
+    "inventory": {
+      "rows": 9,
+      "seconds": 22.4
+    },
+    "inventory_lineage": {
+      "rows": 4,
+      "seconds": 61.8
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "dataStoreId": "FscmTopModelAM.FinExtractAM.ApBiccExtractAM.InvoiceHeaderExtractPVO",
+  "dataStoreName": "FscmTopModelAM.FinExtractAM.ApBiccExtractAM.InvoiceHeaderExtractPVO",
+  "filters": null,
+  "columns": [
+    {
+      "name": "ApInvoicesInvoiceId",
+      "label": "ApInvoicesInvoiceId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesInvoiceNum",
+      "label": "ApInvoicesInvoiceNum",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesVendorId",
+      "label": "ApInvoicesVendorId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesVendorSiteId",
+      "label": "ApInvoicesVendorSiteId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesInvoiceAmount",
+      "label": "ApInvoicesInvoiceAmount",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesInvoiceCurrencyCode",
+      "label": "ApInvoicesInvoiceCurrencyCode",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesInvoiceDate",
+      "label": "ApInvoicesInvoiceDate",
+      "dataType": "DATE",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesPaymentStatusFlag",
+      "label": "ApInvoicesPaymentStatusFlag",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesCancelledDate",
+      "label": "ApInvoicesCancelledDate",
+      "dataType": "DATE",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ApInvoicesLastUpdateDate",
+      "label": "ApInvoicesLastUpdateDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": true
+    }
+  ]
+}

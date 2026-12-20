@@ -1,0 +1,77 @@
+"OWNER","NAME","TYPE","LINE","TEXT"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","1","PROCEDURE load_gl_balances IS
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","2","BEGIN
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","3","  DELETE FROM findw.gl_balances WHERE period_name IN (SELECT DISTINCT period_name FROM findw.ext_gl_balance);
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","4","  INSERT INTO findw.gl_balances
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","5","  SELECT ledger_id, period_name, code_combination_id, currency_code, actual_flag,
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","6","         begin_balance_dr, begin_balance_cr, period_net_dr, period_net_cr, SYSDATE
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","7","    FROM findw.ext_gl_balance;
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","8","  COMMIT;
+"
+"FINDW","LOAD_GL_BALANCES","PROCEDURE","9","END;
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","1","PROCEDURE load_ap_invoices IS
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","2","BEGIN
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","3","  MERGE INTO findw.ap_invoices t
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","4","  USING findw.ext_ap_invoice s ON (t.invoice_id = s.invoice_id)
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","5","  WHEN MATCHED THEN UPDATE SET t.payment_status_flag = s.payment_status_flag,
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","6","                               t.cancelled_date = s.cancelled_date, t.load_date = SYSDATE
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","7","  WHEN NOT MATCHED THEN INSERT VALUES (s.invoice_id, s.invoice_num, s.vendor_id, s.vendor_site_id,
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","8","       s.invoice_amount, s.invoice_currency_code, s.invoice_date, s.payment_status_flag, s.cancelled_date, SYSDATE);
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","9","  COMMIT;
+"
+"FINDW","LOAD_AP_INVOICES","PROCEDURE","10","END;
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","1","PROCEDURE load_ar_transactions IS
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","2","BEGIN
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","3","  INSERT INTO findw.ar_transactions
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","4","  SELECT t.customer_trx_id, t.trx_number, t.bill_to_customer_id, t.trx_date,
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","5","         t.invoice_currency_code, t.complete_flag, SYSDATE
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","6","    FROM findw.ext_ar_trx t
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","7","    JOIN findw.customers c ON t.bill_to_customer_id = c.cust_account_id
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","8","   WHERE c.status = 'A';
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","9","  COMMIT;
+"
+"FINDW","LOAD_AR_TRANSACTIONS","PROCEDURE","10","END;
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","1","PROCEDURE load_suppliers IS
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","2","BEGIN
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","3","  MERGE INTO findw.suppliers t
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","4","  USING findw.ext_supplier s ON (t.vendor_id = s.vendor_id)
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","5","  WHEN MATCHED THEN UPDATE SET t.vendor_name = s.vendor_name, t.enabled_flag = s.enabled_flag
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","6","  WHEN NOT MATCHED THEN INSERT VALUES (s.vendor_id, s.vendor_name, s.segment1,
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","7","       s.vendor_type_lookup_code, s.enabled_flag, SYSDATE);
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","8","  COMMIT;
+"
+"FINDW","LOAD_SUPPLIERS","PROCEDURE","9","END;
+"

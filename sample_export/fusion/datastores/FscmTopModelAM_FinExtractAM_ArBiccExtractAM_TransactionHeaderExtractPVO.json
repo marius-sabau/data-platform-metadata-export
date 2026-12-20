@@ -1,0 +1,63 @@
+{
+  "dataStoreId": "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.TransactionHeaderExtractPVO",
+  "dataStoreName": "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.TransactionHeaderExtractPVO",
+  "filters": null,
+  "columns": [
+    {
+      "name": "RaCustomerTrxCustomerTrxId",
+      "label": "RaCustomerTrxCustomerTrxId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "RaCustomerTrxTrxNumber",
+      "label": "RaCustomerTrxTrxNumber",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "RaCustomerTrxBillToCustomerId",
+      "label": "RaCustomerTrxBillToCustomerId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "RaCustomerTrxTrxDate",
+      "label": "RaCustomerTrxTrxDate",
+      "dataType": "DATE",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "RaCustomerTrxInvoiceCurrencyCode",
+      "label": "RaCustomerTrxInvoiceCurrencyCode",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "RaCustomerTrxCompleteFlag",
+      "label": "RaCustomerTrxCompleteFlag",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "RaCustomerTrxLastUpdateDate",
+      "label": "RaCustomerTrxLastUpdateDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": true
+    }
+  ]
+}

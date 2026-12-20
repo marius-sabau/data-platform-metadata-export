@@ -1,0 +1,31 @@
+{
+  "source": "fusion_bicc",
+  "pod": "example-co.fa.example.com",
+  "exported_at": "2026-12-17T06:10:00+00:00",
+  "jobs": {
+    "300000123456789": {
+      "datastores": 6
+    }
+  },
+  "datastores": {
+    "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.BalanceExtractPVO": {
+      "columns": 10
+    },
+    "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.JournalLineExtractPVO": {
+      "columns": 8
+    },
+    "FscmTopModelAM.FinExtractAM.ApBiccExtractAM.InvoiceHeaderExtractPVO": {
+      "columns": 10
+    },
+    "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.TransactionHeaderExtractPVO": {
+      "columns": 7
+    },
+    "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.PaymentScheduleExtractPVO": {
+      "columns": 6
+    },
+    "FscmTopModelAM.PrcExtractAM.PozBiccExtractAM.SupplierExtractPVO": {
+      "columns": 7
+    }
+  },
+  "manifests": 17
+}

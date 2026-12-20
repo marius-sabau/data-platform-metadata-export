@@ -1,0 +1,42 @@
+{
+  "name": "FIN_DAILY_EXTRACT",
+  "description": "Daily finance extract to object storage",
+  "dataStores": [
+    {
+      "dataStoreMeta": {
+        "dataStoreKey": "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.BalanceExtractPVO",
+        "columns": null
+      }
+    },
+    {
+      "dataStoreMeta": {
+        "dataStoreKey": "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.JournalLineExtractPVO",
+        "columns": null
+      }
+    },
+    {
+      "dataStoreMeta": {
+        "dataStoreKey": "FscmTopModelAM.FinExtractAM.ApBiccExtractAM.InvoiceHeaderExtractPVO",
+        "columns": null
+      }
+    },
+    {
+      "dataStoreMeta": {
+        "dataStoreKey": "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.TransactionHeaderExtractPVO",
+        "columns": null
+      }
+    },
+    {
+      "dataStoreMeta": {
+        "dataStoreKey": "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.PaymentScheduleExtractPVO",
+        "columns": null
+      }
+    },
+    {
+      "dataStoreMeta": {
+        "dataStoreKey": "FscmTopModelAM.PrcExtractAM.PozBiccExtractAM.SupplierExtractPVO",
+        "columns": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "dataStoreId": "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.JournalLineExtractPVO",
+  "dataStoreName": "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.JournalLineExtractPVO",
+  "filters": null,
+  "columns": [
+    {
+      "name": "JrnlLineJeHeaderId",
+      "label": "JrnlLineJeHeaderId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLineJeLineNum",
+      "label": "JrnlLineJeLineNum",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLineLedgerId",
+      "label": "JrnlLineLedgerId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLinePeriodName",
+      "label": "JrnlLinePeriodName",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLineCodeCombinationId",
+      "label": "JrnlLineCodeCombinationId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLineAccountedDr",
+      "label": "JrnlLineAccountedDr",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLineAccountedCr",
+      "label": "JrnlLineAccountedCr",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "JrnlLineLastUpdateDate",
+      "label": "JrnlLineLastUpdateDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# What your architecture documentation says. Optional:
+# each line is a claim that can be checked against the exported metadata.
+# Copy the relevant parts of your diagrams and data dictionary into these three line types.
+#
+#   FLOW <source> -> <target> VIA <job name>     a documented data flow
+#   OWNER <table> = <team>                       the documented owner of a table
+#   DEFINE <term> AS <condition>                 a business definition, as a WHERE condition
+#
+# Naming: Oracle tables as schema.table, Databricks tables as catalog.schema.table,
+# Fusion BICC data stores as fusion.<last part of the data store name>.
+#
+# Examples (delete and replace with yours):
+# FLOW fusion.invoiceheaderextractpvo -> fin_prod.bronze.fusion_ap_invoice_header VIA fusion_bronze_ingest
+# FLOW findw.gl_balances -> fin_prod.legacy.findw_gl_balances VIA oracle_findw_replication
+# OWNER fin_prod.silver.supplier = Finance Data Engineering
+# DEFINE open_ap_invoices AS payment_status_flag IN ('N','P') AND cancelled_date IS NULL

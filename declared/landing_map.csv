@@ -1,0 +1,3 @@
+datastore,landing_table
+# Optional. Where each Fusion BICC data store lands, when the name doesn't make it obvious.
+# FscmTopModelAM.FinExtractAM.ApBiccExtractAM.InvoiceHeaderExtractPVO,fin_prod.bronze.fusion_ap_invoice_header

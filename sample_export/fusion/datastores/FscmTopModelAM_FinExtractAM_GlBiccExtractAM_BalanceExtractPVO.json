@@ -1,0 +1,87 @@
+{
+  "dataStoreId": "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.BalanceExtractPVO",
+  "dataStoreName": "FscmTopModelAM.FinExtractAM.GlBiccExtractAM.BalanceExtractPVO",
+  "filters": null,
+  "columns": [
+    {
+      "name": "BalanceLedgerId",
+      "label": "BalanceLedgerId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalancePeriodName",
+      "label": "BalancePeriodName",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalanceCodeCombinationId",
+      "label": "BalanceCodeCombinationId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalanceCurrencyCode",
+      "label": "BalanceCurrencyCode",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalanceActualFlag",
+      "label": "BalanceActualFlag",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalanceBeginBalanceDr",
+      "label": "BalanceBeginBalanceDr",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalanceBeginBalanceCr",
+      "label": "BalanceBeginBalanceCr",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalancePeriodNetDr",
+      "label": "BalancePeriodNetDr",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalancePeriodNetCr",
+      "label": "BalancePeriodNetCr",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "BalanceLastUpdateDate",
+      "label": "BalanceLastUpdateDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": true
+    }
+  ]
+}

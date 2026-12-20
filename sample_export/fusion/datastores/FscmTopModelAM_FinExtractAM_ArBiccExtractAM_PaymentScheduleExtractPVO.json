@@ -1,0 +1,55 @@
+{
+  "dataStoreId": "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.PaymentScheduleExtractPVO",
+  "dataStoreName": "FscmTopModelAM.FinExtractAM.ArBiccExtractAM.PaymentScheduleExtractPVO",
+  "filters": null,
+  "columns": [
+    {
+      "name": "ArPaymentSchedulesPaymentScheduleId",
+      "label": "ArPaymentSchedulesPaymentScheduleId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ArPaymentSchedulesCustomerTrxId",
+      "label": "ArPaymentSchedulesCustomerTrxId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ArPaymentSchedulesAmountDueRemaining",
+      "label": "ArPaymentSchedulesAmountDueRemaining",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ArPaymentSchedulesStatus",
+      "label": "ArPaymentSchedulesStatus",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ArPaymentSchedulesDueDate",
+      "label": "ArPaymentSchedulesDueDate",
+      "dataType": "DATE",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "ArPaymentSchedulesLastUpdateDate",
+      "label": "ArPaymentSchedulesLastUpdateDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": true
+    }
+  ]
+}

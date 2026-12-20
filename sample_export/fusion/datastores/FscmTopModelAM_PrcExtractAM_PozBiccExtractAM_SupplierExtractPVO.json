@@ -1,0 +1,63 @@
+{
+  "dataStoreId": "FscmTopModelAM.PrcExtractAM.PozBiccExtractAM.SupplierExtractPVO",
+  "dataStoreName": "FscmTopModelAM.PrcExtractAM.PozBiccExtractAM.SupplierExtractPVO",
+  "filters": null,
+  "columns": [
+    {
+      "name": "SupplierVendorId",
+      "label": "SupplierVendorId",
+      "dataType": "NUMERIC",
+      "isPrimaryKey": true,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "SupplierVendorName",
+      "label": "SupplierVendorName",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "SupplierSegment1",
+      "label": "SupplierSegment1",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "SupplierVendorTypeLookupCode",
+      "label": "SupplierVendorTypeLookupCode",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "SupplierEnabledFlag",
+      "label": "SupplierEnabledFlag",
+      "dataType": "VARCHAR",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "SupplierCreationDate",
+      "label": "SupplierCreationDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": false
+    },
+    {
+      "name": "SupplierLastUpdateDate",
+      "label": "SupplierLastUpdateDate",
+      "dataType": "TIMESTAMP",
+      "isPrimaryKey": false,
+      "isPopulate": true,
+      "isLastUpdateDate": true
+    }
+  ]
+}
