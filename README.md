@@ -26,13 +26,13 @@ Because it is metadata only, the export is small, quick to run, and much easier 
 | [`fusion/`](fusion/) | Oracle Fusion BI Cloud Connector (Python) | Extract job definitions and data store column lists through BICC's REST `GET` endpoints, plus the `MANIFEST*.MF` files BICC already writes next to each extract |
 | [`declared/`](declared/) | Your documentation | Templates for what the documentation *says*: documented flows, owners and business definitions, team membership, and where extracts land |
 | [`optional/`](optional/) | Oracle and Databricks (SQL) | Reconciliation queries that return period totals (sums and counts), never rows. Not part of the metadata export; run them only if you agree to share totals |
-| [`package_export.py`](package_export.py) | Any export folder | Lists every file with its size and row count, warns about anything that looks like data, can replace e-mail addresses with codes, and zips the folder |
+| [`package_export.py`](package_export.py) | Any export folder | Lists every file with its size and row count, warns about anything that looks like data, replaces the names of cloud storage and, if you ask, e-mail addresses with codes, and zips the folder |
 | [`sample_export/`](sample_export/) | Fictional company | A complete example export, so you can see the exact files before running anything |
 
 ## Read-only by design
 
 - **Oracle:** selects from `ALL_*` dictionary views only. It never selects from your own tables.
-- **Databricks:** reads `information_schema` and system tables only. Storage account names in lineage paths are masked before writing.
+- **Databricks:** reads `information_schema` and system tables only. The names of cloud storage (Amazon and Google buckets, Azure containers and accounts, mount points) in lineage paths and view text are replaced with codes before writing. The same storage gets the same code within one export, so two buckets still show as two places.
 - **Fusion:** sends `GET` requests only. It reads job and column definitions and copies manifest files, never the zipped extract files beside them. The password is prompted for and never stored.
 - **Nothing is sent anywhere.** Every script writes files to a local folder or a Unity Catalog volume. You decide what leaves.
 
@@ -97,7 +97,7 @@ DEFINE open_ap_invoices AS payment_status_flag IN ('N','P') AND cancelled_date I
 python3 package_export.py metadata_export --pseudonymize-users
 ```
 
-This writes `CONTENTS.txt` (every file, its size and row count), warns about anything that doesn't belong in a metadata export, replaces e-mail addresses with stable codes such as `user_3f9a2c` (the key goes to `users_map.csv` outside the folder and stays with you), and writes `metadata_export.zip`.
+This writes `CONTENTS.txt` (every file, its size and row count), warns about anything that doesn't belong in a metadata export, replaces the names of cloud storage with codes such as `<storage-3f9a2c1b7d>` wherever an address appears (file locations, view text, PL/SQL source), replaces e-mail addresses with stable codes such as `user_3f9a2c` (the key goes to `users_map.csv` outside the folder and stays with you), and writes `metadata_export.zip`.
 
 ## What the output looks like
 
@@ -117,7 +117,7 @@ A few rows of `databricks/lineage.csv`:
 
 ```
 workspace_id,entity_type,entity_id,source_table_full_name,source_type,source_path,target_table_full_name,target_type,...,created_by,first_seen,last_seen,events
-2741995,JOB,101,,PATH,abfss://landing@<storage>/bicc/balanceextractpvo/,fin_prod.bronze.fusion_gl_balance,TABLE,...,svc-fin-ingest,2025-12-20 02:30:00,2026-12-16 02:30:00,340
+2741995,JOB,101,,PATH,abfss://<storage-7c1e90b2d4>/bicc/balanceextractpvo/,fin_prod.bronze.fusion_gl_balance,TABLE,...,svc-fin-ingest,2025-12-20 02:30:00,2026-12-16 02:30:00,340
 ```
 
 And the summary that `package_export.py` prints:
@@ -136,7 +136,7 @@ The sample is a fictional finance estate: an Oracle data warehouse (`FINDW`), a 
 
 | Source | Client | Access |
 |---|---|---|
-| Oracle Database | SQL*Plus 12.2+ or SQLcl | Schema owner, or a read-only account with `READ` on the tables and views |
+| Oracle Database 12c or later | SQL*Plus 12.2+ or SQLcl | Schema owner, or a read-only account with `READ` on the tables and views |
 | Databricks | Notebook or SQL editor | Unity Catalog, system schemas enabled, `SELECT` on system tables |
 | Oracle Fusion | Python 3.8+ | A BICC user |
 
