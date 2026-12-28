@@ -10,7 +10,7 @@
 --   (invoices, balances, customers) are read or written.
 --
 -- What it needs
---   SQL*Plus 12.2 or later (for SET MARKUP CSV), or SQLcl.
+--   Oracle Database 12c or later, and SQL*Plus 12.2 or later (for SET MARKUP CSV), or SQLcl.
 --   A database account that can see the schemas you list: the schema owner,
 --   or a read-only account granted READ on their tables and views (and
 --   EXECUTE or DEBUG on their PL/SQL, so its source shows in ALL_SOURCE).
@@ -99,11 +99,36 @@ SELECT k.owner, k.table_name, k.constraint_name, k.constraint_type,
 SPOOL OFF
 
 PROMPT Exporting view definitions...
+-- TEXT is a LONG, and SQL*Plus writes a LONG to CSV without its closing quote, so the function
+-- inside this query (nothing is created in the database) returns the same text as a CLOB.
 SPOOL views.csv
-SELECT owner, view_name, text
+WITH FUNCTION view_text(p_owner VARCHAR2, p_view VARCHAR2) RETURN CLOB IS
+  cur    INTEGER := DBMS_SQL.OPEN_CURSOR;
+  found  INTEGER;
+  part   VARCHAR2(32767);
+  length_read INTEGER;
+  position    INTEGER := 0;
+  whole  CLOB;
+BEGIN
+  DBMS_SQL.PARSE(cur, 'SELECT text FROM all_views WHERE owner = :o AND view_name = :v', DBMS_SQL.NATIVE);
+  DBMS_SQL.BIND_VARIABLE(cur, ':o', p_owner);
+  DBMS_SQL.BIND_VARIABLE(cur, ':v', p_view);
+  DBMS_SQL.DEFINE_COLUMN_LONG(cur, 1);
+  found := DBMS_SQL.EXECUTE_AND_FETCH(cur);
+  WHILE found > 0 LOOP
+    DBMS_SQL.COLUMN_VALUE_LONG(cur, 1, 8000, position, part, length_read);
+    EXIT WHEN length_read = 0;
+    whole := whole || part;
+    position := position + length_read;
+  END LOOP;
+  DBMS_SQL.CLOSE_CURSOR(cur);
+  RETURN whole;
+END;
+SELECT owner, view_name, view_text(owner, view_name) AS text
   FROM all_views
  WHERE owner IN (&SCHEMAS)
- ORDER BY owner, view_name;
+ ORDER BY owner, view_name
+/
 SPOOL OFF
 
 PROMPT Exporting PL/SQL source (procedures, packages, functions, triggers)...
@@ -124,7 +149,8 @@ SELECT owner, name, type, referenced_owner, referenced_name,
  ORDER BY owner, name;
 SPOOL OFF
 
-PROMPT Exporting external table file locations (file names only)...
+PROMPT Exporting external table file locations (names only, the files are not opened)...
+-- For files in cloud storage this is the full address. package_export.py replaces the bucket name with a code.
 SPOOL external_locations.csv
 SELECT owner, table_name, location, directory_name
   FROM all_external_locations
@@ -158,11 +184,13 @@ SELECT owner, job_name, status, actual_start_date, run_duration
 SPOOL OFF
 
 PROMPT Counting objects across all schemas this account can see (for the estimate)...
+-- Without the schemas that come with every Oracle Database.
 SPOOL inventory.csv
 SELECT owner, object_type, COUNT(*) AS objects
   FROM all_objects
  WHERE object_type IN ('TABLE', 'VIEW', 'MATERIALIZED VIEW', 'PROCEDURE',
                        'PACKAGE BODY', 'FUNCTION', 'JOB')
+   AND owner NOT IN (SELECT username FROM all_users WHERE oracle_maintained = 'Y')
  GROUP BY owner, object_type
  ORDER BY owner, object_type;
 SPOOL OFF
