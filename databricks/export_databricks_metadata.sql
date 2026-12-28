@@ -1,6 +1,7 @@
 -- Databricks metadata export, the same queries as export_databricks_metadata.py
 -- For review, or to run in the SQL editor and download each result as CSV with the file name shown.
 -- Replace '<catalog_1>', '<catalog_2>' with your catalogs. 365 = days of lineage and job runs (system tables keep about 395 days). A long window lets you see jobs that stopped months ago.
+-- Storage names (buckets, Azure containers and accounts, mount points) in lineage paths and view text are replaced with codes. Before you run it, replace <any text only you know> with a long random text, the same one everywhere, and keep it to yourself: anyone who has it can check a guessed storage name against a code.
 -- Reads Unity Catalog metadata and system tables only. Never reads rows of your own tables.
 
 -- tables.csv
@@ -37,22 +38,42 @@ LEFT JOIN system.information_schema.key_column_usage p
 WHERE k.table_catalog IN ('<catalog_1>', '<catalog_2>');
 
 -- views.csv
-SELECT table_catalog, table_schema, table_name, view_definition
+SELECT table_catalog, table_schema, table_name,
+       aggregate(
+         array_sort(array_distinct(regexp_extract_all(view_definition, '(?i)https?://[A-Za-z0-9._@:$*%~-]+(?:/[A-Za-z0-9._@:$*%~-]+)?|://[A-Za-z0-9._@:$*%~-]+(?![A-Za-z0-9._@:$*%~<-])|(?:dbfs:/*|/dbfs|(?<![A-Za-z0-9._@:$*%~>/-]))/mnt/[A-Za-z0-9._@:$*%~-]+', 0)),
+           (a, b) -> length(b) - length(a)),
+         view_definition,
+         (t, s) -> replace(t, s, concat(regexp_extract(s, '(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)', 1), '<storage-',
+           left(sha2(concat('<any text only you know>', lower(regexp_replace(s, '(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)', ''))), 256), 10), '>'))) AS view_definition
 FROM system.information_schema.views
 WHERE table_catalog IN ('<catalog_1>', '<catalog_2>') AND table_schema <> 'information_schema';
 
 -- lineage.csv
 SELECT workspace_id, entity_type, entity_id,
        source_table_full_name, source_type,
-       regexp_replace(source_path, '@[^/]+', '@<storage>') AS source_path,
+       aggregate(
+         array_sort(array_distinct(regexp_extract_all(source_path, '(?i)https?://[A-Za-z0-9._@:$*%~-]+(?:/[A-Za-z0-9._@:$*%~-]+)?|://[A-Za-z0-9._@:$*%~-]+(?![A-Za-z0-9._@:$*%~<-])|(?:dbfs:/*|/dbfs|(?<![A-Za-z0-9._@:$*%~>/-]))/mnt/[A-Za-z0-9._@:$*%~-]+', 0)),
+           (a, b) -> length(b) - length(a)),
+         source_path,
+         (t, s) -> replace(t, s, concat(regexp_extract(s, '(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)', 1), '<storage-',
+           left(sha2(concat('<any text only you know>', lower(regexp_replace(s, '(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)', ''))), 256), 10), '>'))) AS source_path,
        target_table_full_name, target_type,
-       regexp_replace(target_path, '@[^/]+', '@<storage>') AS target_path,
-       created_by,
-       MIN(event_time) AS first_seen, MAX(event_time) AS last_seen, COUNT(*) AS events
-FROM system.access.table_lineage
-WHERE event_date >= date_sub(current_date(), 365)
-  AND (source_table_catalog IN ('<catalog_1>', '<catalog_2>') OR target_table_catalog IN ('<catalog_1>', '<catalog_2>'))
-GROUP BY ALL;
+       aggregate(
+         array_sort(array_distinct(regexp_extract_all(target_path, '(?i)https?://[A-Za-z0-9._@:$*%~-]+(?:/[A-Za-z0-9._@:$*%~-]+)?|://[A-Za-z0-9._@:$*%~-]+(?![A-Za-z0-9._@:$*%~<-])|(?:dbfs:/*|/dbfs|(?<![A-Za-z0-9._@:$*%~>/-]))/mnt/[A-Za-z0-9._@:$*%~-]+', 0)),
+           (a, b) -> length(b) - length(a)),
+         target_path,
+         (t, s) -> replace(t, s, concat(regexp_extract(s, '(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)', 1), '<storage-',
+           left(sha2(concat('<any text only you know>', lower(regexp_replace(s, '(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)', ''))), 256), 10), '>'))) AS target_path,
+       created_by, first_seen, last_seen, events
+FROM (
+  SELECT workspace_id, entity_type, entity_id,
+         source_table_full_name, source_type, source_path,
+         target_table_full_name, target_type, target_path, created_by,
+         MIN(event_time) AS first_seen, MAX(event_time) AS last_seen, COUNT(*) AS events
+  FROM system.access.table_lineage
+  WHERE event_date >= date_sub(current_date(), 365)
+    AND (source_table_catalog IN ('<catalog_1>', '<catalog_2>') OR target_table_catalog IN ('<catalog_1>', '<catalog_2>'))
+  GROUP BY ALL);
 
 -- jobs.csv
 WITH latest AS (

@@ -18,7 +18,10 @@
 # MAGIC **Notes**
 # MAGIC - `view_definition` is only returned for views the running identity owns. Run as an
 # MAGIC   identity that owns the in-scope views, or the definition check will have less to read.
-# MAGIC - Storage account names in lineage paths are masked before writing.
+# MAGIC - Storage names (Amazon and Google buckets, Azure containers and accounts, mount points) in
+# MAGIC   lineage paths and view text are replaced with codes such as `<storage-3f9a2c1b7d>` before
+# MAGIC   writing. The same storage always gets the same code within one export, so two buckets
+# MAGIC   still show as two places. Folder names below them are kept.
 # MAGIC - Every query is also in `export_databricks_metadata.sql` for your security review.
 
 # COMMAND ----------
@@ -29,9 +32,11 @@ dbutils.widgets.text("lookback_days", "365", "Days of lineage and job runs (syst
 
 # COMMAND ----------
 
+import hashlib
 import json
 import os
 import re
+import secrets
 import time
 from datetime import datetime, timezone
 
@@ -43,6 +48,33 @@ out_dir = dbutils.widgets.get("output_volume_path").rstrip("/") + "/databricks"
 lookback = int(dbutils.widgets.get("lookback_days"))
 cat_list = ", ".join(f"'{c}'" for c in catalogs)
 os.makedirs(out_dir, exist_ok=True)
+
+# Storage names are replaced with codes. The key is random, made for this run and not written to
+# the export, so nobody can check a guessed bucket name against a code.
+STORAGE_KEY = secrets.token_hex(16)
+STORAGE_START = "(?i)^(https?://|://|(?:dbfs:/*|/dbfs)?/mnt/)"
+STORAGE = ("(?i)https?://[A-Za-z0-9._@:$*%~-]+(?:/[A-Za-z0-9._@:$*%~-]+)?"   # https: host and first folder
+           "|://[A-Za-z0-9._@:$*%~-]+(?![A-Za-z0-9._@:$*%~<-])"             # s3://, gs://, abfss:// and others
+           "|(?:dbfs:/*|/dbfs|(?<![A-Za-z0-9._@:$*%~>/-]))/mnt/[A-Za-z0-9._@:$*%~-]+")   # mount points
+
+
+def hide_storage_sql(text):
+    """The SQL that replaces every storage name in a column (longest first) with its code."""
+    return f"""aggregate(
+                 array_sort(array_distinct(regexp_extract_all({text}, '{STORAGE}', 0)),
+                            (a, b) -> length(b) - length(a)),
+                 {text},
+                 (t, s) -> replace(t, s, concat(regexp_extract(s, '{STORAGE_START}', 1), '<storage-',
+                   left(sha2(concat('{STORAGE_KEY}', lower(regexp_replace(s, '{STORAGE_START}', ''))), 256), 10), '>')))"""
+
+
+def hide_storage(text):
+    """The same in Python, for error messages."""
+    def code(m):
+        start = re.match(STORAGE_START, m[0])[1]
+        return f"{start}<storage-{hashlib.sha256((STORAGE_KEY + m[0][len(start):].lower()).encode()).hexdigest()[:10]}>"
+    return re.sub(STORAGE, code, text)
+
 
 QUERIES = {
     "tables": f"""
@@ -76,22 +108,27 @@ QUERIES = {
          AND p.ordinal_position = k.position_in_unique_constraint
         WHERE k.table_catalog IN ({cat_list})""",
     "views": f"""
-        SELECT table_catalog, table_schema, table_name, view_definition
+        SELECT table_catalog, table_schema, table_name,
+               {hide_storage_sql("view_definition")} AS view_definition
         FROM system.information_schema.views
         WHERE table_catalog IN ({cat_list}) AND table_schema <> 'information_schema'""",
     # Aggregated: one row per (entity, source, target, writer), not one per event.
     "lineage": f"""
         SELECT workspace_id, entity_type, entity_id,
                source_table_full_name, source_type,
-               regexp_replace(source_path, '@[^/]+', '@<storage>') AS source_path,
+               {hide_storage_sql("source_path")} AS source_path,
                target_table_full_name, target_type,
-               regexp_replace(target_path, '@[^/]+', '@<storage>') AS target_path,
-               created_by,
-               MIN(event_time) AS first_seen, MAX(event_time) AS last_seen, COUNT(*) AS events
-        FROM system.access.table_lineage
-        WHERE event_date >= date_sub(current_date(), {lookback})
-          AND (source_table_catalog IN ({cat_list}) OR target_table_catalog IN ({cat_list}))
-        GROUP BY ALL""",
+               {hide_storage_sql("target_path")} AS target_path,
+               created_by, first_seen, last_seen, events
+        FROM (
+          SELECT workspace_id, entity_type, entity_id,
+                 source_table_full_name, source_type, source_path,
+                 target_table_full_name, target_type, target_path, created_by,
+                 MIN(event_time) AS first_seen, MAX(event_time) AS last_seen, COUNT(*) AS events
+          FROM system.access.table_lineage
+          WHERE event_date >= date_sub(current_date(), {lookback})
+            AND (source_table_catalog IN ({cat_list}) OR target_table_catalog IN ({cat_list}))
+          GROUP BY ALL)""",
     # jobs is a slowly changing table: keep the latest row per job, then drop deleted jobs.
     "jobs": f"""
         WITH latest AS (
@@ -145,7 +182,7 @@ for name, sql in QUERIES.items():
         info["queries"][name] = {"rows": len(pdf), "seconds": round(time.time() - started, 1)}
         print(f"{name}: {len(pdf)} rows in {time.time() - started:.1f}s")
     except Exception as exc:  # keep going, and record what failed in export_info.json
-        info["queries"][name] = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+        info["queries"][name] = {"error": f"{type(exc).__name__}: {hide_storage(str(exc))[:300]}"}
         print(f"{name}: FAILED {exc}")
 
 with open(f"{out_dir}/export_info.json", "w") as fh:
@@ -176,6 +213,6 @@ for t in tables:
         rows.append({"table": f"{t.table_catalog}.{t.table_schema}.{t.table_name}",
                      "size_bytes": d.sizeInBytes, "num_files": d.numFiles})
     except Exception as exc:
-        rows.append({"table": f"{t.table_catalog}.{t.table_schema}.{t.table_name}", "error": str(exc)[:200]})
+        rows.append({"table": f"{t.table_catalog}.{t.table_schema}.{t.table_name}", "error": hide_storage(str(exc))[:200]})
 pd.DataFrame(rows).to_csv(f"{out_dir}/table_sizes.csv", index=False)
 print(f"table_sizes: {len(rows)} tables")
